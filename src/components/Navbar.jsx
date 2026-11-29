@@ -1,0 +1,288 @@
+
+import {
+  Search,
+  ShoppingCart,
+  Menu,
+  X,
+  User,
+  Heart,
+  Package,
+  Settings,
+  Home,
+  ChevronDown,
+} from "lucide-react";
+import { useState } from "react";
+
+function Navbar({
+  cartCount = 0,
+  wishlistCount = 0,
+  ordersCount = 0,
+  onCartClick,
+  onWishlistClick,
+  onOrdersClick,
+  onAdminClick,
+  searchQuery,
+  setSearchQuery,
+}) {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const closeMenu = () => setMobileMenuOpen(false);
+
+  return (
+    <header className="sticky top-0 z-50 bg-white shadow-sm border-b border-gray-100">
+      {/* Main Navbar */}
+      <div className="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
+        <div className="h-[68px] flex items-center justify-between gap-3">
+
+          {/* Logo */}
+          <a
+            href="/"
+            className="flex items-center gap-1.5 shrink-0"
+          >
+            <div className="bg-blue-600 text-white w-9 h-9 rounded-xl flex items-center justify-center font-bold text-lg">
+              S
+            </div>
+
+            <span className="text-xl sm:text-2xl font-extrabold tracking-tight text-gray-900">
+              Shop<span className="text-blue-600">Now</span>
+            </span>
+          </a>
+
+          {/* Desktop Search */}
+          <div className="hidden md:flex flex-1 max-w-[500px] mx-5">
+            <div className="flex items-center w-full bg-gray-100 rounded-xl px-4 border border-transparent focus-within:border-blue-400 focus-within:bg-white transition">
+              <Search size={19} className="text-gray-500 shrink-0" />
+
+              <input
+                type="text"
+                placeholder="Search for products..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full bg-transparent outline-none px-3 py-3 text-sm text-gray-800"
+              />
+
+              {searchQuery && (
+                <button
+                  onClick={() => setSearchQuery("")}
+                  className="text-gray-400 hover:text-gray-700"
+                >
+                  <X size={17} />
+                </button>
+              )}
+            </div>
+          </div>
+
+          {/* Desktop Actions */}
+          <div className="hidden lg:flex items-center gap-1.5">
+
+            <button
+              onClick={() => {
+                onOrdersClick?.();
+                closeMenu();
+              }}
+              className="flex items-center gap-2 px-3 py-2.5 rounded-xl text-gray-700 hover:bg-gray-100 transition"
+            >
+              <Package size={19} />
+              <span className="text-sm font-medium">My Orders</span>
+              {ordersCount > 0 && (
+                <span className="bg-blue-100 text-blue-700 text-xs rounded-full px-2 py-0.5">
+                  {ordersCount}
+                </span>
+              )}
+            </button>
+
+            <button
+              onClick={onAdminClick}
+              className="flex items-center gap-2 px-3 py-2.5 rounded-xl text-gray-700 hover:bg-gray-100 transition"
+            >
+              <Settings size={19} />
+              <span className="text-sm font-medium">Admin</span>
+            </button>
+
+            <button
+              onClick={onWishlistClick}
+              className="relative flex items-center gap-2 px-3 py-2.5 rounded-xl text-gray-700 hover:bg-gray-100 transition"
+            >
+              <Heart size={20} />
+              <span className="text-sm font-medium">Wishlist</span>
+
+              {wishlistCount > 0 && (
+                <span className="absolute -top-1 -right-1 min-w-5 h-5 px-1 bg-red-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center">
+                  {wishlistCount}
+                </span>
+              )}
+            </button>
+
+            <button
+              onClick={onCartClick}
+              className="relative flex items-center gap-2 px-3 py-2.5 rounded-xl bg-blue-600 text-white hover:bg-blue-700 transition"
+            >
+              <ShoppingCart size={20} />
+              <span className="text-sm font-semibold">Cart</span>
+
+              {cartCount > 0 && (
+                <span className="absolute -top-1 -right-1 min-w-5 h-5 px-1 bg-orange-500 text-white text-[10px] font-bold rounded-full flex items-center justify-center">
+                  {cartCount}
+                </span>
+              )}
+            </button>
+          </div>
+
+          {/* Mobile / Tablet Actions */}
+          <div className="flex lg:hidden items-center gap-1">
+
+            <button
+              onClick={onWishlistClick}
+              className="relative p-2.5 rounded-xl hover:bg-gray-100 text-gray-700"
+            >
+              <Heart size={21} />
+
+              {wishlistCount > 0 && (
+                <span className="absolute top-0 right-0 min-w-4 h-4 px-1 bg-red-500 text-white text-[10px] rounded-full flex items-center justify-center">
+                  {wishlistCount}
+                </span>
+              )}
+            </button>
+
+            <button
+              onClick={onCartClick}
+              className="relative p-2.5 rounded-xl hover:bg-gray-100 text-gray-700"
+            >
+              <ShoppingCart size={21} />
+
+              {cartCount > 0 && (
+                <span className="absolute top-0 right-0 min-w-4 h-4 px-1 bg-blue-600 text-white text-[10px] rounded-full flex items-center justify-center">
+                  {cartCount}
+                </span>
+              )}
+            </button>
+
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="p-2.5 rounded-xl hover:bg-gray-100 text-gray-700"
+            >
+              {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
+            </button>
+          </div>
+        </div>
+
+        {/* Mobile Search */}
+        <div className="md:hidden pb-3">
+          <div className="flex items-center w-full bg-gray-100 rounded-xl px-3 border border-transparent focus-within:border-blue-400 focus-within:bg-white">
+            <Search size={18} className="text-gray-500" />
+
+            <input
+              type="text"
+              placeholder="Search products..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full bg-transparent outline-none px-3 py-2.5 text-sm"
+            />
+
+            {searchQuery && (
+              <button onClick={() => setSearchQuery("")}>
+                <X size={17} className="text-gray-400" />
+              </button>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Mobile Menu */}
+      {mobileMenuOpen && (
+        <div className="lg:hidden border-t border-gray-100 bg-white shadow-lg">
+          <div className="w-full max-w-[1440px] mx-auto px-5 sm:px-8 py-3 space-y-1">
+
+            <button
+              onClick={closeMenu}
+              className="flex items-center gap-3 w-full p-3 rounded-xl hover:bg-gray-100 text-gray-700"
+            >
+              <Home size={19} />
+              <span className="font-medium text-sm">Home</span>
+            </button>
+
+            <button
+              onClick={() => {
+                document.getElementById("products")?.scrollIntoView({
+                  behavior: "smooth",
+                });
+                closeMenu();
+              }}
+              className="flex items-center gap-3 w-full p-3 rounded-xl hover:bg-gray-100 text-gray-700"
+            >
+              <Search size={19} />
+              <span className="font-medium text-sm">Products</span>
+            </button>
+
+            <button
+              onClick={() => {
+                onOrdersClick?.();
+                closeMenu();
+              }}
+              className="flex items-center justify-between w-full p-3 rounded-xl hover:bg-gray-100 text-gray-700"
+            >
+              <span className="flex items-center gap-3">
+                <Package size={19} />
+                <span className="font-medium text-sm">My Orders</span>
+              </span>
+
+              <span className="text-xs bg-gray-100 px-2 py-1 rounded-full">
+                {ordersCount}
+              </span>
+            </button>
+
+            <button
+              onClick={() => {
+                onWishlistClick();
+                closeMenu();
+              }}
+              className="flex items-center gap-3 w-full p-3 rounded-xl hover:bg-gray-100 text-gray-700"
+            >
+              <Heart size={19} />
+              <span className="font-medium text-sm">Wishlist</span>
+            </button>
+
+            <button
+              onClick={() => {
+                onAdminClick?.();
+                closeMenu();
+              }}
+              className="flex items-center gap-3 w-full p-3 rounded-xl hover:bg-gray-100 text-gray-700"
+            >
+              <Settings size={19} />
+              <span className="font-medium text-sm">Admin Dashboard</span>
+            </button>
+
+            <button
+              onClick={() => {
+                onCartClick();
+                closeMenu();
+              }}
+              className="flex items-center justify-between w-full p-3 rounded-xl hover:bg-blue-50 text-blue-700"
+            >
+              <span className="flex items-center gap-3">
+                <ShoppingCart size={19} />
+                <span className="font-medium text-sm">Shopping Cart</span>
+              </span>
+
+              <span className="text-xs bg-blue-100 px-2 py-1 rounded-full">
+                {cartCount} items
+              </span>
+            </button>
+
+            <button
+              className="flex items-center gap-3 w-full p-3 rounded-xl hover:bg-gray-100 text-gray-700"
+              onClick={closeMenu}
+            >
+              <User size={19} />
+              <span className="font-medium text-sm">Login</span>
+            </button>
+
+          </div>
+        </div>
+      )}
+    </header>
+  );
+}
+
+export default Navbar;
