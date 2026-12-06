@@ -672,9 +672,9 @@ function AdminDashboard({
             <div className="flex items-center gap-3">
               <button
                 onClick={onBack}
-                className="w-10 h-10 flex items-center justify-center rounded-xl border border-gray-200 hover:bg-gray-100 transition"
+                className="w-20 h-10 flex items-center justify-center rounded-sm bg-black text-amber-50 border border-gray-900 px-6 hover:bg-gray-800 transition"
               >
-                ←
+                Back
               </button>
 
               <div>

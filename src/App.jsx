@@ -553,22 +553,9 @@ function App() {
         !showWishlist &&
         !showAdmin && (
           <div className="bg-white px-4 py-3 flex flex-wrap justify-end gap-3 max-w-7xl mx-auto">
-            <button
-              onClick={handleShowOrders}
-              className="border border-gray-300 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-100 transition"
-            >
-              📦 My Orders ({orders.length})
-            </button>
 
-            <button
-              onClick={handleShowAdmin}
-              className="bg-gray-900 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-700 transition"
-            >
-              ⚙️ Admin Dashboard
-            </button>
           </div>
         )}
-
       {!isCheckoutOpen &&
         !order &&
         !showOrderHistory &&
