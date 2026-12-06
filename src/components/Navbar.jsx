@@ -9,11 +9,96 @@ import {
   Package,
   Settings,
   Home,
-  ChevronDown,
 } from "lucide-react";
 import { useState } from "react";
 
+function SearchBox({ searchQuery, setSearchQuery, products = [] }) {
+  const [showSuggestions, setShowSuggestions] = useState(false);
+
+  const suggestions = [
+    ...new Set([
+      ...products.map((product) => product.name).filter(Boolean),
+      ...products.map((product) => product.category).filter(Boolean),
+    ]),
+  ]
+    .filter((item) =>
+      item.toLowerCase().includes(searchQuery.trim().toLowerCase())
+    )
+    .slice(0, 6);
+
+  function selectSuggestion(value) {
+    setSearchQuery(value);
+    setShowSuggestions(false);
+  }
+
+  return (
+    <div className="relative w-full">
+      <div className="flex items-center w-full bg-gray-100 rounded-xl px-3 sm:px-4 border border-transparent focus-within:border-blue-400 focus-within:bg-white transition">
+        <Search size={19} className="text-gray-500 shrink-0" />
+
+        <input
+          type="text"
+          placeholder="Search products or categories..."
+          value={searchQuery}
+          onChange={(e) => {
+            setSearchQuery(e.target.value);
+            setShowSuggestions(true);
+          }}
+          onFocus={() => setShowSuggestions(true)}
+          onBlur={() => {
+            setTimeout(() => setShowSuggestions(false), 150);
+          }}
+          className="w-full bg-transparent outline-none px-3 py-3 text-sm text-gray-800"
+        />
+
+        {searchQuery && (
+          <button
+            type="button"
+            onClick={() => {
+              setSearchQuery("");
+              setShowSuggestions(false);
+            }}
+            className="text-gray-400 hover:text-gray-700"
+            aria-label="Clear search"
+          >
+            <X size={18} />
+          </button>
+        )}
+      </div>
+
+      {showSuggestions && searchQuery.trim() && (
+        <div className="absolute top-full left-0 mt-2 w-full bg-white rounded-xl shadow-xl border border-gray-100 overflow-hidden z-[100]">
+          {suggestions.length > 0 ? (
+            <>
+              <p className="px-4 pt-3 pb-2 text-[10px] font-bold tracking-wider text-gray-400 uppercase">
+                Search Suggestions
+              </p>
+
+              {suggestions.map((suggestion) => (
+                <button
+                  key={suggestion}
+                  type="button"
+                  onMouseDown={() => selectSuggestion(suggestion)}
+                  className="flex items-center gap-3 w-full px-4 py-3 text-left text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition"
+                >
+                  <Search size={15} className="text-gray-400" />
+                  <span>{suggestion}</span>
+                </button>
+              ))}
+            </>
+          ) : (
+            <p className="px-4 py-4 text-sm text-gray-500">
+              No suggestions found
+            </p>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
 function Navbar({
+  products = [],
   cartCount = 0,
   wishlistCount = 0,
   ordersCount = 0,
@@ -21,8 +106,8 @@ function Navbar({
   onWishlistClick,
   onOrdersClick,
   onAdminClick,
-  searchQuery,
-  setSearchQuery,
+  searchQuery = "",
+  setSearchQuery = () => {},
 }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -30,15 +115,10 @@ function Navbar({
 
   return (
     <header className="sticky top-0 z-50 bg-white shadow-sm border-b border-gray-100">
-      {/* Main Navbar */}
       <div className="w-full max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 xl:px-16">
         <div className="h-[68px] flex items-center justify-between gap-3">
-
           {/* Logo */}
-          <a
-            href="/"
-            className="flex items-center gap-1.5 shrink-0"
-          >
+          <a href="/" className="flex items-center gap-1.5 shrink-0">
             <div className="bg-blue-600 text-white w-9 h-9 rounded-xl flex items-center justify-center font-bold text-lg">
               S
             </div>
@@ -50,31 +130,15 @@ function Navbar({
 
           {/* Desktop Search */}
           <div className="hidden md:flex flex-1 max-w-[500px] mx-5">
-            <div className="flex items-center w-full bg-gray-100 rounded-xl px-4 border border-transparent focus-within:border-blue-400 focus-within:bg-white transition">
-              <Search size={19} className="text-gray-500 shrink-0" />
-
-              <input
-                type="text"
-                placeholder="Search for products..."
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full bg-transparent outline-none px-3 py-3 text-sm text-gray-800"
-              />
-
-              {searchQuery && (
-                <button
-                  onClick={() => setSearchQuery("")}
-                  className="text-gray-400 hover:text-gray-700"
-                >
-                  <X size={17} />
-                </button>
-              )}
-            </div>
+            <SearchBox
+              products={products}
+              searchQuery={searchQuery}
+              setSearchQuery={setSearchQuery}
+            />
           </div>
 
           {/* Desktop Actions */}
           <div className="hidden lg:flex items-center gap-1.5">
-
             <button
               onClick={() => {
                 onOrdersClick?.();
@@ -84,6 +148,7 @@ function Navbar({
             >
               <Package size={19} />
               <span className="text-sm font-medium">My Orders</span>
+
               {ordersCount > 0 && (
                 <span className="bg-blue-100 text-blue-700 text-xs rounded-full px-2 py-0.5">
                   {ordersCount}
@@ -128,15 +193,13 @@ function Navbar({
             </button>
           </div>
 
-          {/* Mobile / Tablet Actions */}
+          {/* Mobile Actions */}
           <div className="flex lg:hidden items-center gap-1">
-
             <button
               onClick={onWishlistClick}
               className="relative p-2.5 rounded-xl hover:bg-gray-100 text-gray-700"
             >
               <Heart size={21} />
-
               {wishlistCount > 0 && (
                 <span className="absolute top-0 right-0 min-w-4 h-4 px-1 bg-red-500 text-white text-[10px] rounded-full flex items-center justify-center">
                   {wishlistCount}
@@ -149,7 +212,6 @@ function Navbar({
               className="relative p-2.5 rounded-xl hover:bg-gray-100 text-gray-700"
             >
               <ShoppingCart size={21} />
-
               {cartCount > 0 && (
                 <span className="absolute top-0 right-0 min-w-4 h-4 px-1 bg-blue-600 text-white text-[10px] rounded-full flex items-center justify-center">
                   {cartCount}
@@ -168,23 +230,11 @@ function Navbar({
 
         {/* Mobile Search */}
         <div className="md:hidden pb-3">
-          <div className="flex items-center w-full bg-gray-100 rounded-xl px-3 border border-transparent focus-within:border-blue-400 focus-within:bg-white">
-            <Search size={18} className="text-gray-500" />
-
-            <input
-              type="text"
-              placeholder="Search products..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-transparent outline-none px-3 py-2.5 text-sm"
-            />
-
-            {searchQuery && (
-              <button onClick={() => setSearchQuery("")}>
-                <X size={17} className="text-gray-400" />
-              </button>
-            )}
-          </div>
+          <SearchBox
+            products={products}
+            searchQuery={searchQuery}
+            setSearchQuery={setSearchQuery}
+          />
         </div>
       </div>
 
@@ -192,7 +242,6 @@ function Navbar({
       {mobileMenuOpen && (
         <div className="lg:hidden border-t border-gray-100 bg-white shadow-lg">
           <div className="w-full max-w-[1440px] mx-auto px-5 sm:px-8 py-3 space-y-1">
-
             <button
               onClick={closeMenu}
               className="flex items-center gap-3 w-full p-3 rounded-xl hover:bg-gray-100 text-gray-700"
@@ -225,7 +274,6 @@ function Navbar({
                 <Package size={19} />
                 <span className="font-medium text-sm">My Orders</span>
               </span>
-
               <span className="text-xs bg-gray-100 px-2 py-1 rounded-full">
                 {ordersCount}
               </span>
@@ -233,7 +281,7 @@ function Navbar({
 
             <button
               onClick={() => {
-                onWishlistClick();
+                onWishlistClick?.();
                 closeMenu();
               }}
               className="flex items-center gap-3 w-full p-3 rounded-xl hover:bg-gray-100 text-gray-700"
@@ -255,7 +303,7 @@ function Navbar({
 
             <button
               onClick={() => {
-                onCartClick();
+                onCartClick?.();
                 closeMenu();
               }}
               className="flex items-center justify-between w-full p-3 rounded-xl hover:bg-blue-50 text-blue-700"
@@ -264,7 +312,6 @@ function Navbar({
                 <ShoppingCart size={19} />
                 <span className="font-medium text-sm">Shopping Cart</span>
               </span>
-
               <span className="text-xs bg-blue-100 px-2 py-1 rounded-full">
                 {cartCount} items
               </span>
@@ -277,7 +324,6 @@ function Navbar({
               <User size={19} />
               <span className="font-medium text-sm">Login</span>
             </button>
-
           </div>
         </div>
       )}

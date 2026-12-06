@@ -536,6 +536,7 @@ function App() {
   return (
     <>
       <Navbar
+        products={products}
         cartCount={cartCount}
         wishlistCount={wishlist.length}
         ordersCount={orders.length}
@@ -569,6 +570,7 @@ function App() {
                   products={products}
                   onAddToCart={addToCart}
                   searchQuery={searchQuery}
+                  setSearchQuery={setSearchQuery}
                   selectedCategory={selectedCategory}
                   setSelectedCategory={setSelectedCategory}
                   wishlist={wishlist}

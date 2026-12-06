@@ -32,9 +32,9 @@ function OrderHistory({ orders = [], onBack, onCancelOrder, onUpdateOrderStatus 
         {/* Back Button */}
         <button
           onClick={onBack}
-          className="inline-flex items-center gap-2 text-sm font-medium text-gray-500 hover:text-blue-600 transition mb-6"
+          className="inline-flex items-center text-xl gap-2 font-medium text-black border-2 bg-black px-3 py-2 rounded-3xl text-white hover:text-gray-600 transition mb-6"
         >
-          ← Continue Shopping
+          ＜ Back
         </button>
 
         {/* Header */}
@@ -117,22 +117,20 @@ function OrderHistory({ orders = [], onBack, onCancelOrder, onUpdateOrderStatus 
 
                       {/* Status Badge */}
                       <span
-                        className={`inline-flex items-center self-start px-3 py-1.5 rounded-full text-xs font-semibold ${
-                          isCancelled
+                        className={`inline-flex items-center self-start px-3 py-1.5 rounded-full text-xs font-semibold ${isCancelled
                             ? "bg-red-50 text-red-600"
                             : currentStatus === "Delivered"
-                            ? "bg-blue-50 text-blue-700"
-                            : "bg-green-50 text-green-700"
-                        }`}
+                              ? "bg-blue-50 text-blue-700"
+                              : "bg-green-50 text-green-700"
+                          }`}
                       >
                         <span
-                          className={`w-2 h-2 rounded-full mr-2 ${
-                            isCancelled
+                          className={`w-2 h-2 rounded-full mr-2 ${isCancelled
                               ? "bg-red-500"
                               : currentStatus === "Delivered"
-                              ? "bg-blue-500"
-                              : "bg-green-500"
-                          }`}
+                                ? "bg-blue-500"
+                                : "bg-green-500"
+                            }`}
                         />
                         {currentStatus}
                       </span>
@@ -161,32 +159,29 @@ function OrderHistory({ orders = [], onBack, onCancelOrder, onUpdateOrderStatus 
                                 {/* Connector */}
                                 {index !== trackingSteps.length - 1 && (
                                   <div
-                                    className={`absolute top-3.5 left-1/2 w-full h-0.5 ${
-                                      index < currentIndex
+                                    className={`absolute top-3.5 left-1/2 w-full h-0.5 ${index < currentIndex
                                         ? "bg-green-500"
                                         : "bg-gray-200"
-                                    }`}
+                                      }`}
                                   />
                                 )}
 
                                 {/* Circle */}
                                 <div
-                                  className={`relative z-10 w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold ring-4 ring-gray-50 ${
-                                    isCompleted
+                                  className={`relative z-10 w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold ring-4 ring-gray-50 ${isCompleted
                                       ? "bg-green-500 text-white"
                                       : "bg-gray-200 text-gray-500"
-                                  }`}
+                                    }`}
                                 >
                                   {isCompleted ? "✓" : index + 1}
                                 </div>
 
                                 {/* Label */}
                                 <p
-                                  className={`text-[10px] sm:text-xs text-center mt-3 font-medium ${
-                                    isCompleted
+                                  className={`text-[10px] sm:text-xs text-center mt-3 font-medium ${isCompleted
                                       ? "text-green-700"
                                       : "text-gray-400"
-                                  }`}
+                                    }`}
                                 >
                                   {step}
                                 </p>
@@ -215,7 +210,7 @@ function OrderHistory({ orders = [], onBack, onCancelOrder, onUpdateOrderStatus 
                         {currentStatus === "Delivered" && (
                           <div className="mt-4 bg-green-50 rounded-lg p-3 text-center">
                             <p className="text-green-700 text-sm font-semibold">
-                              🎉 Your order has been delivered!
+                              Your order has been delivered!
                             </p>
                           </div>
                         )}
@@ -298,7 +293,7 @@ function OrderHistory({ orders = [], onBack, onCancelOrder, onUpdateOrderStatus 
                   {discount > 0 && (
                     <div className="mx-5 sm:mx-6 mb-5 text-right">
                       <span className="inline-flex items-center px-3 py-1.5 rounded-lg bg-green-50 text-green-700 text-xs font-semibold">
-                        🎉 You saved ₹{formatPrice(discount)}
+                        You saved ₹{formatPrice(discount)}
                       </span>
                     </div>
                   )}

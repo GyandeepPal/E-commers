@@ -152,7 +152,7 @@ function Products({
             </h2>
           </div>
 
-          <div className="flex gap-3 sm:gap-5 overflow-x-auto scrollbar-hide pb-1">
+          <div className="flex gap-3 sm:gap-5 overflow-x-auto py-2  scrollbar-hide pb-1">
             {categories.map((category) => (
               <button
                 key={category}
@@ -184,7 +184,7 @@ function Products({
         </section>
 
         {/* Recommended Products */}
-        {recommendedProducts.length > 0 && (
+        {!searchQuery.trim() && recommendedProducts.length > 0 && (
           <section className="rounded-2xl sm:rounded-3xl overflow-hidden bg-gradient-to-br from-indigo-950 via-purple-950 to-blue-950 p-4 sm:p-6 lg:p-8">
 
             <div className="flex items-center justify-between mb-5 gap-3">
@@ -220,7 +220,7 @@ function Products({
         )}
 
         {/* Trending Products */}
-        {trendingProducts.length > 0 && (
+        {!searchQuery.trim() && trendingProducts.length > 0 && (
           <section className="bg-white rounded-2xl shadow-sm p-4 sm:p-6">
             <div className="flex items-center justify-between mb-5 gap-3">
               <div>
